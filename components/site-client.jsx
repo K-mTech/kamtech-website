@@ -20,6 +20,7 @@ import {
   Layers3,
   LockKeyhole,
   Menu,
+  MessageCircle,
   Network,
   Settings2,
   ShieldCheck,
@@ -29,7 +30,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navigation, projectFilters, projects } from "@/data/site-content";
-import { siteConfig } from "@/data/site-config";
+import { getWhatsAppUrl, siteConfig } from "@/data/site-config";
 
 const serviceIcons = {
   code: Code2,
@@ -341,16 +342,26 @@ export function ContactForm() {
   const handleSubmit = (event) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const delivery = event.nativeEvent.submitter?.value ?? "whatsapp";
 
     if (!form.reportValidity()) {
       return;
     }
 
-    if (!siteConfig.email) {
+    if (delivery === "email" && !siteConfig.email) {
       setFeedback({
         type: "error",
         message:
           "The official KamTech contact email has not been configured, so this request cannot be sent yet.",
+      });
+      return;
+    }
+
+    if (delivery === "whatsapp" && !siteConfig.whatsapp) {
+      setFeedback({
+        type: "error",
+        message:
+          "The official KamTech WhatsApp number has not been configured, so this request cannot be sent yet.",
       });
       return;
     }
@@ -362,23 +373,32 @@ export function ContactForm() {
     const company = String(formData.get("company") ?? "").trim();
     const service = String(formData.get("service") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
-    const subject = encodeURIComponent(`Project request from ${name}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone || "Not provided"}`,
-        `Company: ${company || "Not provided"}`,
-        `Service: ${service}`,
-        "",
-        message,
-      ].join("\n"),
-    );
+    const requestDetails = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "Not provided"}`,
+      `Company: ${company || "Not provided"}`,
+      `Service: ${service}`,
+      "",
+      message,
+    ].join("\n");
 
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+    if (delivery === "email") {
+      const subject = encodeURIComponent(`Project request from ${name}`);
+      const body = encodeURIComponent(requestDetails);
+      window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+      setFeedback({
+        type: "success",
+        message: "Your email app is opening. Review the request and send it to contact KamTech.",
+      });
+      return;
+    }
+
+    window.location.href = getWhatsAppUrl(requestDetails);
     setFeedback({
       type: "success",
-      message: "Your email app is opening with the project request details.",
+      message:
+        "WhatsApp is opening with your request. Review it and press Send to contact KamTech.",
     });
   };
 
@@ -434,11 +454,19 @@ export function ContactForm() {
         </label>
       </div>
       <div className="form-submit-row">
-        <button className="button" type="submit">
-          Send project request <ArrowRight size={17} aria-hidden="true" />
+        <button className="button" name="delivery" type="submit" value="whatsapp">
+          Send via WhatsApp <MessageCircle size={17} aria-hidden="true" />
+        </button>
+        <button
+          className="button button--quiet"
+          name="delivery"
+          type="submit"
+          value="email"
+        >
+          Send by email <ArrowRight size={17} aria-hidden="true" />
         </button>
         <span className="form-privacy">
-          Your details are used only to respond to this request.
+          Review the prepared message and press Send in WhatsApp or your email app.
         </span>
       </div>
       <p

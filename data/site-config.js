@@ -5,6 +5,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "kamtech@gmail.com",
   phone: "",
+  whatsapp: "+255 775 794 221",
   address: "",
   logo: "/images/kamtech-logo.jpeg",
   copyrightYear: 2026,
@@ -21,3 +22,10 @@ export const siteConfig = {
     { value: "—", label: "Support options" },
   ],
 };
+
+export function getWhatsAppUrl(message = "") {
+  const phoneNumber = siteConfig.whatsapp.replace(/\D/g, "");
+  const messageQuery = message ? `?text=${encodeURIComponent(message)}` : "";
+
+  return `https://wa.me/${phoneNumber}${messageQuery}`;
+}

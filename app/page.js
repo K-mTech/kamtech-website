@@ -32,7 +32,7 @@ import {
   solutions,
   technologyGroups,
 } from "@/data/site-content";
-import { siteConfig } from "@/data/site-config";
+import { getWhatsAppUrl, siteConfig } from "@/data/site-config";
 
 const solutionIcons = [Layers3, Globe2, Sparkles, Smartphone];
 
@@ -202,6 +202,15 @@ function Footer() {
               <span>Official contact details coming soon</span>
             )}
             {siteConfig.phone && <a href={`tel:${siteConfig.phone}`}>{siteConfig.phone}</a>}
+            {siteConfig.whatsapp && (
+              <a
+                href={getWhatsAppUrl()}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                WhatsApp: {siteConfig.whatsapp}
+              </a>
+            )}
             {siteConfig.address && <span>{siteConfig.address}</span>}
             <a className="footer-project-link" href="#contact">
               Discuss a project <ArrowUpRight size={15} />
@@ -668,6 +677,15 @@ export default function Home() {
                   <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
                 ) : (
                   <span>Official contact email will be added when confirmed.</span>
+                )}
+                {siteConfig.whatsapp && (
+                  <a
+                    href={getWhatsAppUrl()}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    WhatsApp: {siteConfig.whatsapp}
+                  </a>
                 )}
               </div>
             </Reveal>

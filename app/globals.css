@@ -2188,6 +2188,9 @@ textarea:focus-visible {
 }
 
 .contact-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   margin-top: 32px;
   padding-top: 18px;
   border-top: 1px solid rgba(210, 225, 255, 0.12);

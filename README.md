@@ -11,7 +11,7 @@ The site presents KamTech's software and technology services, use cases, project
 - Lightweight scroll reveals and system-flow animation that respect reduced-motion preferences.
 - Supplied KamTech logo used without changing its proportions.
 - Search metadata, Open Graph/Twitter cards, robots rules, sitemap and organization structured data.
-- Contact form validates user input and opens the visitor's email application once an official KamTech email is configured. No third-party form processor or backend is included.
+- Contact form validates input and prepares a request for WhatsApp or email. Visitors review and send it in their chosen app; no third-party form processor or backend is included.
 - Render Blueprint configuration for a Node web service.
 
 ## Technology
@@ -45,6 +45,8 @@ Open `http://localhost:3000`.
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public KamTech email used by the project-request form (currently the address shown on the K-mTech GitHub organization profile) |
 
 The site URL stays blank until Render assigns the production address. The public contact email is prefilled from the organization's public GitHub profile and can be changed if KamTech confirms a different address. Do not put credentials, private tokens or passwords in `NEXT_PUBLIC_*` variables.
+
+The public WhatsApp contact number is configured in `data/site-config.js`. Update it there if KamTech changes the number.
 
 Other editable company details, social links, logo path and verified statistics are in `data/site-config.js`. Keep unsupported fields empty rather than publishing guessed information.
 
@@ -86,7 +88,7 @@ render.yaml
 1. Create a repository named `kamtech-website` in the `K-mTech` GitHub organization and push this project.
 2. In Render, choose **New → Blueprint** and connect the repository containing `render.yaml`, or create a Node web service from the repository.
 3. Use the build command `npm install && npm run build` and the start command `npm start`. The included Blueprint already defines these commands and a free web-service plan.
-4. Keep `NEXT_PUBLIC_CONTACT_EMAIL` set to the confirmed public address (`kamtech@gmail.com`). Set `NEXT_PUBLIC_SITE_URL` to the exact URL Render assigns to the service.
+4. Keep `NEXT_PUBLIC_CONTACT_EMAIL` set to the confirmed public address (`kamtech@gmail.com`), retain the confirmed WhatsApp number in `data/site-config.js`, and set `NEXT_PUBLIC_SITE_URL` to the exact URL Render assigns to the service.
 5. Deploy and verify the site, contact form configuration, `/robots.txt` and `/sitemap.xml`.
 6. To connect a custom domain later, add it in the Render service's **Settings → Custom Domains**, follow Render's DNS instructions, then update `NEXT_PUBLIC_SITE_URL` and redeploy.
 
